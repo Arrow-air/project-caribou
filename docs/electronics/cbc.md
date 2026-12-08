@@ -9,7 +9,7 @@ description: The Caribou Battery Connector PCB — power switching, protection, 
 
 The CBC sits between an 18S Tattu 4.0 smart battery and a Hobbywing X15 propulsion unit. Each of the six motor arms carries one CBC. It is the safety-critical board in the power path: nothing flows from a battery to a motor except through a CBC.
 
-Source: [`engineering/electronics/pcbs/CBC_PCB/`](https://github.com/Arrow-air/project-caribou/tree/main/engineering/electronics/pcbs/CBC_PCB) · Tracking issue: [#6](https://github.com/Arrow-air/project-caribou/issues/6)
+Source: [`pt1.5/electronics/pcbs/CBC_PCB/`](https://github.com/Arrow-air/project-caribou/tree/main/pt1.5/electronics/pcbs/CBC_PCB) · Tracking issue: [#6](https://github.com/Arrow-air/project-caribou/issues/6)
 
 ## What It Does
 
@@ -54,4 +54,4 @@ Bench validation (July 2026) on the manufactured boards: full Tattu telemetry de
 
 ## Status
 
-Manufactured CBC boards were delivered in mid-July 2026 and are in bench bring-up, with enclosures printed. See the board's [`docs/`](https://github.com/Arrow-air/project-caribou/tree/main/engineering/electronics/pcbs/CBC_PCB/docs) folder for the power architecture, connector pinout, and schematic review notes.
+Manufactured CBC boards were delivered in mid-July 2026 and are in bench bring-up, with enclosures printed. See the board's [`docs/`](https://github.com/Arrow-air/project-caribou/tree/main/pt1.5/electronics/pcbs/CBC_PCB/docs) folder for the power architecture, connector pinout, and schematic review notes.

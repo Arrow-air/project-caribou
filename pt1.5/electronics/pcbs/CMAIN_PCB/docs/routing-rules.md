@@ -42,7 +42,7 @@ Generated for the KiCad 10 CMAIN layout cleanup on 2026-06-15, following the CBC
 KiCad CLI command:
 
 ```bash
-kicad-cli pcb drc engineering/electronics/pcbs/CMAIN_PCB/kicad/CMAIN_PCB.kicad_pcb --format json --output /tmp/cmain-drc-after-rules.json
+kicad-cli pcb drc pt1.5/electronics/pcbs/CMAIN_PCB/kicad/CMAIN_PCB.kicad_pcb --format json --output /tmp/cmain-drc-after-rules.json
 ```
 
 Before rule/width normalization:

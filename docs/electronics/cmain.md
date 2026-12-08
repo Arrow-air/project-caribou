@@ -9,7 +9,7 @@ description: The Caribou Main PCB — central low-voltage avionics hub for all s
 
 CMAIN is the central hub of the Caribou electrical system. It merges the roles of the Feather PDB and the Quiver main PCB: low-voltage power distribution, CAN routing, ESC signal outputs, and sensor connections for the whole aircraft. High-voltage/high-current handling is deliberately out of scope — that lives on the [CBC](./cbc.md) boards at each arm.
 
-Source: [`engineering/electronics/pcbs/CMAIN_PCB/`](https://github.com/Arrow-air/project-caribou/tree/main/engineering/electronics/pcbs/CMAIN_PCB) · Tracking issue: [#8](https://github.com/Arrow-air/project-caribou/issues/8)
+Source: [`pt1.5/electronics/pcbs/CMAIN_PCB/`](https://github.com/Arrow-air/project-caribou/tree/main/pt1.5/electronics/pcbs/CMAIN_PCB) · Tracking issue: [#8](https://github.com/Arrow-air/project-caribou/issues/8)
 
 ## Interfaces
 
@@ -29,4 +29,4 @@ External wire-to-board interfaces use the JST JWPF waterproof connector family (
 
 ## Status
 
-CMAIN boards are manufactured and were delivered in July 2026, with 3D-printed enclosures complete. Detailed docs — connector requirements, routing rules, footprint audits, and design proposals — live in the board's [`docs/`](https://github.com/Arrow-air/project-caribou/tree/main/engineering/electronics/pcbs/CMAIN_PCB/docs) folder.
+CMAIN boards are manufactured and were delivered in July 2026, with 3D-printed enclosures complete. Detailed docs — connector requirements, routing rules, footprint audits, and design proposals — live in the board's [`docs/`](https://github.com/Arrow-air/project-caribou/tree/main/pt1.5/electronics/pcbs/CMAIN_PCB/docs) folder.

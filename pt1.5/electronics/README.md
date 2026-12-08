@@ -1,6 +1,6 @@
-# Electronics
+# Electronics (PT1.5)
 
-Caribou electronics design files live here.
+Caribou PT1.5 electronics design files live here. PT2 boards live in [`../../pt2/electronics/`](../../pt2/electronics/).
 
 ## PCB projects
 

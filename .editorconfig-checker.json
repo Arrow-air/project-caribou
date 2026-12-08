@@ -6,7 +6,7 @@
   "SpacesAfterTabs": false,
   "NoColor": false,
   "Exclude": [
-    "^engineering/electronics/pcbs/.*/kicad/.*$",
+    "^pt[0-9.]+/electronics/pcbs/.*/kicad/.*$",
     ".*\\.[sS][tT][eE][pP]$",
     ".*\\.[sS][tT][pP]$"
   ],

@@ -48,16 +48,22 @@ Progress is discussed in weekly Caribou calls; notes are posted in the repositor
 
 ```
 project-caribou/
-├── engineering/            # Active design work
-│   ├── cad/                # CAD sources, reference geometry, exports
-│   └── electronics/        # Self-contained KiCad PCB projects
-│       └── pcbs/
-│           ├── CBC_PCB/    # Battery connector PCB (+ firmware)
-│           └── CMAIN_PCB/  # Main PCB
-├── docs/                   # This documentation site
-│   └── pt1/                # PT1 engineering report, manufacturing & user guides
-└── src/                    # General source area
+├── VERSIONS.md             # PT1 / PT1.5 / PT2 overview and freeze rules
+├── pt2/                    # CURRENT iteration, new work goes here
+│   ├── cad/                # build123d CAD, reference geometry, exports
+│   ├── electronics/pcbs/   # PT2 KiCad PCB projects
+│   ├── flight-controller/  # ArduPilot parameters
+│   └── docs/               # BOM, build guide, test notes
+├── pt1.5/                  # US build (updated CBC)
+│   ├── electronics/pcbs/   # CBC_PCB (+ firmware), CMAIN_PCB, C90D_PCB
+│   └── flight-controller/
+├── pt1/                    # First proof-of-concept
+│   └── docs/               # Engineering report, manufacturing & user guides
+├── docs/                   # This documentation site (cross-version)
+└── CONTRIBUTING.md
 ```
+
+Not sure which folder you need? Check [`VERSIONS.md`](https://github.com/Arrow-air/project-caribou/blob/main/VERSIONS.md). Each `ptX/` folder has its own README.
 
 ## Get Involved
 
