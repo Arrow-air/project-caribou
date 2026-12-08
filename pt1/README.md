@@ -2,7 +2,7 @@
 
 **Status:** in progress, not frozen yet. Files are still being added.
 
-PT1 is the first proof-of-concept Caribou: the first airframe, the first CBC/CMAIN/C90D boards and the first CNC parts. Its goal was to validate the structural design and the high-voltage power architecture, with a stable tethered hover as the milestone.
+PT1 is the first proof-of-concept Caribou: the welded steel tube frame with aluminum motor arms, the first CBC/CMAIN/C90D boards and the first CNC parts. Its goal was to validate the structural design and the high-voltage power architecture, with a stable tethered hover as the milestone.
 
 ## Contents
 
