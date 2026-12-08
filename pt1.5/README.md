@@ -10,7 +10,7 @@ PT1.5 is the US build. It keeps the PT1 frame and carries the updated CBC (PT1.5
 - [`flight-controller/`](flight-controller/): ArduPilot parameters
 - [`docs/`](docs/): PT1.5-specific build notes (to be added)
 
-> CMAIN and C90D were moved here as-is from the previous `engineering/` layout. If either one is actually the unchanged PT1 revision, it can also be copied to `pt1/electronics/`.
+> CMAIN, C90D and the PCB enclosures are unchanged from PT1. The boards are copied into both `pt1/` and `pt1.5/` so each folder is complete. Only the CBC differs.
 
 ## Known issues
 

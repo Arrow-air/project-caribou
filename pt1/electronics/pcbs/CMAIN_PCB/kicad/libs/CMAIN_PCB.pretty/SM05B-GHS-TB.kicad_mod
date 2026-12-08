@@ -1,0 +1,289 @@
+(footprint "SM05B-GHS-TB"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SM05B-GHS-TB")
+	(tags "Connector")
+	(property "Reference" "REF**"
+		(at -7.10513 2.858579 180)
+		(layer "F.SilkS")
+		(uuid "2ff20383-958b-4ea4-a154-e8a69f3d6409")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "SM05B-GHS-TB_LF__SN_"
+		(at -0.273 3.019 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b6ab50fc-de67-4332-ab7b-137c8db381e4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets_SAMA/e4ef010dc292ea31091454f6c0afb63a.pdf"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4762354f-fc0b-45fe-b13e-201435991e77")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "JST GH Series, 1.25mm Pitch 5 Way Right Angle PCB Header, Solder Termination, 1A"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fd8544a7-33df-44f6-a1de-c13d660c6bb2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2bc29dbe-aadb-4fad-9fcc-8fae5b848500")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "N/A"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "47e648c0-37a6-4e19-9f53-67072b614679")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/JST-Commercial/SM05B-GHS-TBLFSN?qs=QpmGXVUTftEjojOT4U3d6Q%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d3b75d17-68b6-4584-86b6-da8d6818cf57")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "JST (JAPAN SOLDERLESS TERMINALS)"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "457e29e7-6614-4493-a3cb-8c53c2b51bc9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "SM05B-GHS-TB(LF)(SN)"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6ec2ba07-2906-4137-b492-518e78d43062")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetfile "CMAIN_PCB.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.75 -0.2)
+		(end -4.75 1.429)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b336dbbc-520c-4eed-a5f0-30e6dfa99ac6")
+	)
+	(fp_line
+		(start -4.75 -0.2)
+		(end -3.153 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f0cb9986-c1bb-404a-9c48-0ede6af64c7b")
+	)
+	(fp_line
+		(start -3.5 4.05)
+		(end 3.5 4.05)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "827ef4d8-8afa-4d3f-bc6c-25b9eacd54f7")
+	)
+	(fp_line
+		(start 4.75 -0.2)
+		(end 3.153 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b9fd7db5-6e80-43af-96a8-a9de0734b661")
+	)
+	(fp_line
+		(start 4.75 -0.2)
+		(end 4.75 1.429)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a308e197-a4d5-4b2a-bc8f-0c3e1fafe6f4")
+	)
+	(fp_circle
+		(center -3.263 -1.288)
+		(end -3.263 -1.252)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "e30009ec-312c-4489-bb21-78c999ab0d53")
+	)
+	(fp_line
+		(start -4.75 -0.2)
+		(end 4.75 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5b477b5a-321c-4e6c-83e7-451ee64296c4")
+	)
+	(fp_line
+		(start -4.75 4.05)
+		(end -4.75 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cd5a4f4d-2d32-4697-8be6-fecafec6ee04")
+	)
+	(fp_line
+		(start 4.75 -0.2)
+		(end 4.75 4.05)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5f50b6f4-dd09-46af-801b-e280a0eee897")
+	)
+	(fp_line
+		(start 4.75 4.05)
+		(end -4.75 4.05)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7b80f710-0cd6-43f0-9b47-c9d4d428c365")
+	)
+	(fp_text user "${REFERENCE}"
+		(at -0.273 3.019 180)
+		(layer "F.Fab")
+		(uuid "972f67f2-ac61-4b30-aa8c-f7629654bafa")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.5 -0.199999)
+		(size 0.6 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1098259a-fa69-48d8-9af7-868b9816d2ec")
+	)
+	(pad "2" smd rect
+		(at -1.25 -0.2)
+		(size 0.6 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "61709af8-0bb6-476a-bb76-d7404672fe1c")
+	)
+	(pad "3" smd rect
+		(at 0 -0.199999)
+		(size 0.6 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "fdbec9f7-952d-4bd8-b469-c77fe1c539ef")
+	)
+	(pad "4" smd rect
+		(at 1.25 -0.2)
+		(size 0.6 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8254c997-d741-4921-b856-72d5a37dfd34")
+	)
+	(pad "5" smd rect
+		(at 2.5 -0.199999)
+		(size 0.6 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "561e5b11-817d-4f77-933f-f52a66d73083")
+	)
+	(pad "MP" smd rect
+		(at -4.35 3)
+		(size 1 2.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e7eb0f64-6d7d-425c-b31f-03c7b5a0b831")
+	)
+	(pad "MP" smd rect
+		(at 4.35 3)
+		(size 1 2.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "05293db3-1ecd-4bda-9ed4-4aaed93e5473")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal.step"
+		(offset
+			(xyz 0 -1.6 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -0)
+		)
+	)
+)

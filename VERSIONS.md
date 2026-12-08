@@ -15,10 +15,13 @@ Caribou is built in prototype iterations (PT). Each iteration has its own top-le
 | Frame | PT1 frame | PT1 frame | New frame size |
 | CNC parts | PT1 | PT1 | New |
 | CBC | PT1 CBC | PT1.5 CBC (US build) | New |
-| CMAIN | PT1 | _TBD_ | New |
-| C90D | PT1 | _TBD_ | New |
+| CMAIN | PT1 | Same as PT1 | New |
+| C90D | PT1 | Same as PT1 | New |
+| PCB enclosures | PT1 | Same as PT1 | _TBD_ |
 
 _TBD cells are filled in by the Caribou team as files are added._
+
+When a board is unchanged between iterations, it's copied into each iteration folder (for example CMAIN and C90D are in both `pt1/` and `pt1.5/`), so every folder is complete on its own.
 
 ## Rules
 

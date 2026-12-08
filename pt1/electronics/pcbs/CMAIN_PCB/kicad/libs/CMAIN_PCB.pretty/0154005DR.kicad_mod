@@ -1,0 +1,301 @@
+(footprint "0154005DR"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "0154005.DR-1")
+	(tags "Fuse")
+	(property "Reference" "F4"
+		(at -0.15 4.025 0)
+		(layer "F.SilkS")
+		(uuid "3e4e1208-e06b-4936-80d7-7d9f30d4d7de")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "0154005.DR"
+		(at 0 0 135)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "e646970d-d2b2-4d30-b892-928b63396031")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_154_154t_154l_154tl_datasheet.pdf.pdf"
+		(at 0 0 135)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c5fc8ae2-c9c3-4fb2-ab02-7e163430814a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Fuse, Surface Mount with Clip/Holder, 5 A, Very Fast Acting, 125 VAC, 125 VDC, 9.73mm x 5.03mm"
+		(at 0 0 135)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "af313c43-a458-4f1b-b86e-b5fbac3c91b7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "3.81"
+		(at 0 0 135)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8c306235-e060-4d62-a98a-6a81930f0b63")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "576-0154005.DR"
+		(at 0 0 135)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "64f0e115-101a-4c65-876c-72f73443324b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/0154005.DR?qs=gu7KAQ731UQKgD7nXNO7lg%3D%3D"
+		(at 0 0 135)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8a271e07-7fe2-4e66-8b88-2b606880ad9c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "LITTELFUSE"
+		(at 0 0 135)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eaad059e-9863-40e1-a6ce-9d7454da2e2f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "0154005.DR"
+		(at 0 0 135)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6f7dcc6b-11f6-4dfd-bc0e-884642259163")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/Power_supply/")
+	(sheetfile "power_supply.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -5.9 0)
+		(end -5.9 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5f73b092-9e04-4d44-8869-0aaece2ea3fc")
+	)
+	(fp_line
+		(start -5.8 0)
+		(end -5.8 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f1827445-4893-4223-9630-c0db0d81dc31")
+	)
+	(fp_line
+		(start -4.865 -2.515)
+		(end 4.865 -2.515)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2b34606d-db36-42a8-8949-89bb1ea341de")
+	)
+	(fp_line
+		(start 4.865 2.515)
+		(end -4.865 2.515)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9870a8bb-8927-4423-95f3-b129c71078bb")
+	)
+	(fp_arc
+		(start -5.9 0)
+		(mid -5.85 -0.05)
+		(end -5.8 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dc11e717-4e56-4e47-8f56-69acc9dbdd5f")
+	)
+	(fp_arc
+		(start -5.8 0)
+		(mid -5.85 0.05)
+		(end -5.9 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ea1ccf8c-8fdf-435d-931c-f36168c1fee2")
+	)
+	(fp_line
+		(start -6 -3)
+		(end 6 -3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ced9b95d-bc82-45c0-ac22-f44821b6197a")
+	)
+	(fp_line
+		(start -6 3)
+		(end -6 -3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2dc7938b-f938-4770-ac00-281a328b7452")
+	)
+	(fp_line
+		(start 6 -3)
+		(end 6 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ec519c78-6ce8-4d17-b1c5-d52b81b2518b")
+	)
+	(fp_line
+		(start 6 3)
+		(end -6 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "98ad8391-604a-435f-a4c2-189e116725f4")
+	)
+	(fp_line
+		(start -4.865 -2.515)
+		(end -4.865 2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6b5a3433-70d1-40ef-bb2f-3f3706df5529")
+	)
+	(fp_line
+		(start -4.865 2.515)
+		(end 4.865 2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "251d988b-36a3-49dc-9d3c-2fa06c58348b")
+	)
+	(fp_line
+		(start 4.865 -2.515)
+		(end -4.865 -2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b0112d0c-b8f1-4dc8-ab7d-a7dabf162c90")
+	)
+	(fp_line
+		(start 4.865 2.515)
+		(end 4.865 -2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a5fdb4f2-16c4-4205-ac53-939a7d1e10b2")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "1ef67c8b-740d-412a-b76d-2c5b37a566f0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -3.190001 0)
+		(size 3.81 4.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2cbf95af-6153-419c-b2a9-a3c48c7952c3")
+	)
+	(pad "2" smd rect
+		(at 3.190001 0)
+		(size 3.81 4.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0ba462e8-3d1f-4020-a13a-279e67e87823")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/0154001.DR.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)

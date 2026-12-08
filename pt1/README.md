@@ -8,7 +8,7 @@ PT1 is the first proof-of-concept Caribou: the first airframe, the first CBC/CMA
 
 - [`docs/`](docs/): engineering report, manufacturing guides, user guides
 - [`cad/`](cad/): PT1 frame and CNC part CAD (to be added)
-- [`electronics/`](electronics/): PT1 board revisions (to be added)
+- [`electronics/`](electronics/): CMAIN and C90D (same as PT1.5); PT1 CBC to be added
 
 ## Known issues
 
