@@ -2,7 +2,7 @@
 
 **Status:** in progress, not frozen yet.
 
-PT1.5 is the US build. It keeps the PT1 frame and carries the updated CBC (PT1.5 CBC integrated in [#71](https://github.com/Arrow-air/project-caribou/pull/71)).
+PT1.5 is the US build. It keeps the PT1 frame and uses the same electronics as PT1.
 
 ## Contents
 
@@ -10,7 +10,7 @@ PT1.5 is the US build. It keeps the PT1 frame and carries the updated CBC (PT1.5
 - [`flight-controller/`](flight-controller/): ArduPilot parameters
 - [`docs/`](docs/): PT1.5-specific build notes (to be added)
 
-> CMAIN, C90D and the PCB enclosures are unchanged from PT1. The boards are copied into both `pt1/` and `pt1.5/` so each folder is complete. Only the CBC differs.
+> CBC, CMAIN, C90D and the PCB enclosures are unchanged from PT1. The boards are copied into both `pt1/` and `pt1.5/` so each folder is complete.
 
 ## Known issues
 

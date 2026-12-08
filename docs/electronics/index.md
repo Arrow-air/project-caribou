@@ -7,7 +7,7 @@ description: Overview of the Caribou custom electronics — CBC, C90D, and CMAIN
 
 # Electronics Overview
 
-Caribou uses a small family of custom PCBs, all designed in KiCad and developed in the open in [`pt1.5/electronics/pcbs/`](https://github.com/Arrow-air/project-caribou/tree/main/pt1.5/electronics/pcbs). The architecture builds on the Feather PDB and Quiver PCB designs.
+Caribou uses a small family of custom PCBs, all designed in KiCad and developed in the open in [`pt1.5/electronics/pcbs/`](../../pt1.5/electronics/pcbs). The architecture builds on the Feather PDB and Quiver PCB designs.
 
 ## Board Family
 

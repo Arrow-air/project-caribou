@@ -5,7 +5,7 @@ Caribou is built in prototype iterations (PT). Each iteration has its own top-le
 | Iteration | Folder | Status | What it is |
 |---|---|---|---|
 | PT1 | [`pt1/`](pt1/) | In progress, not frozen | First proof-of-concept airframe. Goal: validate the structure and the HV power architecture with a stable tethered hover. |
-| PT1.5 | [`pt1.5/`](pt1.5/) | In progress, not frozen | Updated CBC for the US build. |
+| PT1.5 | [`pt1.5/`](pt1.5/) | In progress, not frozen | US build. Same electronics as PT1; differences: _TBD_ |
 | PT2 | [`pt2/`](pt2/) | **Active** | Current iteration: new frame size, all-new PCBs, new CNC parts. |
 
 ## What changed
@@ -14,14 +14,14 @@ Caribou is built in prototype iterations (PT). Each iteration has its own top-le
 |---|---|---|---|
 | Frame | PT1 frame | PT1 frame | New frame size |
 | CNC parts | PT1 | PT1 | New |
-| CBC | PT1 CBC | PT1.5 CBC (US build) | New |
+| CBC | PT1 | Same as PT1 | New |
 | CMAIN | PT1 | Same as PT1 | New |
 | C90D | PT1 | Same as PT1 | New |
 | PCB enclosures | PT1 | Same as PT1 | _TBD_ |
 
 _TBD cells are filled in by the Caribou team as files are added._
 
-When a board is unchanged between iterations, it's copied into each iteration folder (for example CMAIN and C90D are in both `pt1/` and `pt1.5/`), so every folder is complete on its own.
+When a board is unchanged between iterations, it's copied into each iteration folder (for example CBC, CMAIN and C90D are in both `pt1/` and `pt1.5/`), so every folder is complete on its own.
 
 ## Rules
 

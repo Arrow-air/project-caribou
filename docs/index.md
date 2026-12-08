@@ -63,7 +63,7 @@ project-caribou/
 └── CONTRIBUTING.md
 ```
 
-Not sure which folder you need? Check [`VERSIONS.md`](https://github.com/Arrow-air/project-caribou/blob/main/VERSIONS.md). Each `ptX/` folder has its own README.
+Not sure which folder you need? Check [`VERSIONS.md`](../VERSIONS.md). Each `ptX/` folder has its own README.
 
 ## Get Involved
 

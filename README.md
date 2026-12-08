@@ -27,10 +27,11 @@ project-caribou/
 │   ├── electronics/pcbs/   # PT2 KiCad PCB projects
 │   ├── flight-controller/  # ArduPilot parameters
 │   └── docs/               # BOM, build guide, test notes
-├── pt1.5/                  # US build (updated CBC)
+├── pt1.5/                  # US build
 │   ├── electronics/pcbs/   # CBC_PCB (+ firmware), CMAIN_PCB, C90D_PCB
 │   └── flight-controller/
 ├── pt1/                    # First proof-of-concept
+│   ├── electronics/pcbs/   # CBC_PCB, CMAIN_PCB, C90D_PCB (same as PT1.5)
 │   └── docs/               # Engineering report, manufacturing & user guides
 ├── docs/                   # Cross-version: architecture, electronics overview, reports
 └── CONTRIBUTING.md
