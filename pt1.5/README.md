@@ -8,7 +8,7 @@ PT1.5 is the US build. It uses a completely different frame from PT1: carbon-fib
 
 - [`electronics/`](electronics/): CBC, CMAIN and C90D KiCad projects, CBC firmware, manufacturing outputs
 - [`flight-controller/`](flight-controller/): ArduPilot parameters
-- [`cad/`](cad/): CF frame and aluminum CNC adapter CAD (to be added)
+- [`cad/`](cad/): [Shared CAD](../cad/): frame, mounts and guides (beta)
 - [`docs/`](docs/): PT1.5-specific build notes (to be added)
 
 > CBC, CMAIN, C90D and the PCB enclosures are unchanged from PT1. The boards are copied into both `pt1/` and `pt1.5/` so each folder is complete.

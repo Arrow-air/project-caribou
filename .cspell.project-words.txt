@@ -125,3 +125,5 @@ Isat
 Elec
 PESD
 zener
+SolidCraft
+Stahl
