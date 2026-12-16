@@ -21,38 +21,10 @@ jobs:
   rebuild:
     name: Rebuild Caribou solids
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      PR: ${{ github.event.pull_request.number }}
-      CHECKER: 43f7ff985cec3843eeaa2295b079f2eb11e54829
-      DIGEST: 0453c37b4d6cadfb80d310acb2fb1f0407c1c92cea39f733f84e899fc7dd28c3
+    timeout-minutes: 15
     steps:
-      - name: Fetch exact revisions without checking out or running PR code
-        shell: bash
-        run: |
-          set -euo pipefail
-          git init --bare --quiet "$RUNNER_TEMP/geometry.git"
-          cd "$RUNNER_TEMP/geometry.git"
-          git remote add origin https://github.com/Arrow-air/project-caribou.git
-          git config remote.origin.promisor true
-          git config remote.origin.partialclonefilter blob:none
-          git fetch --filter=blob:none --no-tags --depth=1 origin "$BASE_SHA" "refs/pull/$PR/head:refs/heads/proposal"
-          test "$(git rev-parse refs/heads/proposal)" = "$HEAD_SHA"
-
-      - name: Check immutable imports and rebuild all three sections with SolidCraft 0.65.0
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/geometry.git"
-          curl --fail --silent --show-error --location --max-time 35 \
-            "https://raw.githubusercontent.com/Arrow-air/arrow-superapp/$CHECKER/app/scripts/cad/check/verify.py" -o verify.py
-          printf '%s  verify.py\n' "$DIGEST" | sha256sum --check -
-          python3 -I verify.py ci "$BASE_SHA" "$HEAD_SHA" | tee report.txt
-          {
-            echo '### SolidCraft rebuild'
-            echo '~~~'
-            cat report.txt
-            echo '~~~'
-          } >> "$GITHUB_STEP_SUMMARY"
+      # Arrow's shared CAD check (Arrow-air/arrow-superapp, .github/actions/cad-check). It fetches this
+      # pull request's base and head without checking out or running its code, then rebuilds the sections
+      # with the SolidCraft release Arrow runs (arrow-superapp app/scripts/cad/solidcraft.json, upgraded
+      # daily behind a rebuild gate), so this file no longer pins a checker commit or a SolidCraft version.
+      - uses: Arrow-air/arrow-superapp/.github/actions/cad-check@main
