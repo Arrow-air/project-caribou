@@ -5,3 +5,7 @@
 **/fp-info-cache
 *.bak
 *.bck
+
+# Shared CAD: restored SolidCraft packages and Python caches
+*.sc
+__pycache__/
