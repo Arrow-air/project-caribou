@@ -36,7 +36,7 @@ def restore(name, target, objects):
         raise ValueError("Object length or SHA-256 mismatch")
     with zipfile.ZipFile(target, "x") as package:
         for entry, content in ((path, data), ("document.json", source),
-                               ("container.json", b'{"format":"solidcraft-container/1"}')):
+                                ("container.json", b'{"format":"solidcraft-container/1"}')):
             package.writestr(zipfile.ZipInfo(entry), content, zipfile.ZIP_DEFLATED)
 
 
