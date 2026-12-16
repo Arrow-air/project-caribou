@@ -24,16 +24,38 @@ The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file.
 
 Work on one section at a time. Keep the original import, file name, placement and blob reference intact. Add features on top, check the result in the editor, and propose the changed JSON in a PR. Describe the reason for the change and the checks you ran. Do not commit STEP payloads, generated packages or caches. Replacement imports need a separate source and redistribution review.
 
-## Linked battery guides
+## Linked components
 
-In **Mounts and guides**, the six `ST-MOUNT-004-BatGuide_v4_B` placements share one component. Activate the guide component at any placement before adding a feature. A component edit affects all six guides, including the three rotated placements on the other side. The assembly still has 20 bodies. Linking changes neither the STEP object nor the cable path.
+Activate the component at the placement you want to edit before adding a feature. An edit to a shared definition affects every placement. The original STEP objects stay intact. The editable documents determine which imported bodies to reuse and how to place them.
 
-If your draft predates the link, download it before starting a fresh copy. Reapply the feature to the shared component; old drafts still refer to the separate definitions.
+| Section | Shared definition | Placements |
+| --- | --- | ---: |
+| Frame | `ST-ADAPT-003` folding arm adapter (three bodies together) | 6 |
+| Frame | `ST-PLATE-001` top plate (rear turned over) | 2 |
+| Frame | `ST-PLATE-003` bottom plate (rear rotated 180° in plane) | 2 |
+| Frame | `ST-TUBE-001` long frame tube | 2 |
+| Frame | `ST-TUBE-002` cross tube | 2 |
+| Mounts and guides | `ST-MOUNT-004-BatGuide_v4_B` battery guide | 6 |
 
-To check this baseline with SolidCraft CLI (tested with 0.65.0), run:
+**Bottom plate change:** The front plate is the reference. The rear now uses its hole pattern, shifting six rear hole centers by 0.01 mm compared with the raw import. Diameters are unchanged. The table uses assembly coordinates (mm) and signs for both sides of the centerline.
+
+| Diameter | Original rear (X, Y) | Linked rear (X, Y) |
+| ---: | --- | --- |
+| 4.5 | (−335, −865) | (−335, −864.99) |
+| 4.5 | (−226.99, −973) | (−227, −973) |
+| 4.1 | (−72.88, −602) | (−72.87, −602) |
+| 4.1 | (72.87, −602) | (72.88, −602) |
+| 4.5 | (227, −973) | (226.99, −973) |
+| 4.5 | (335, −864.99) | (335, −865) |
+
+If your draft predates these links, download it before starting a fresh copy. Reapply your feature to the shared component; old drafts still refer to separate definitions.
+
+### Verify linked edits
+
+From the repository root, with SolidCraft CLI (tested with 0.65.0):
 
 ```sh
-python3 -B cad/check_guides.py
+python3 -B cad/check_links.py
 ```
 
-Use `--cli PATH` for a local executable or `--objects PATH` for offline use. The check scales a guide by 1% in a temporary copy, saves and reopens it, and verifies that only the six guides changed. It never writes the test edit to the source.
+Use `--cli PATH` for a local executable, `--objects PATH` for offline use or `--section frame` to check only the frame. The check scales one body per shared definition by 1% in temporary copies, then saves and reopens them. Expect 14 changed frame bodies (one per adapter, both pairs of plates and both pairs of tubes) and six changed guides. It does not edit the source or test manufacturing fit.
