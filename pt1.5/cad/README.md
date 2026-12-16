@@ -1,3 +1,61 @@
-# PT1.5 CAD
+# Caribou PT1.5 — mechanical CAD beta
 
-The [Shared CAD baseline](../../cad/) contains the frame, mounts and guides, plus instructions for restoring and editing them. The app reads the same documents from the repository root. Keep one source per section.
+Open [SolidCraft](https://cad.arrowair.com) and load a restored section, or edit it in Arrow Shared CAD once the beta is enabled. This is a design review baseline, **not** a complete assembly or manufacturing release.
+
+| Section | Baseline bodies | Contents |
+| --- | ---: | --- |
+| [Frame](solidcraft/frame.json) | 63 | Plates, tubes, clamps and adapters |
+| [Mounts and guides](solidcraft/mounts-and-guides.json) | 20 | Mounts, battery guides and latches |
+
+The source is Arrow's PT1.5 Fusion assembly, exported as STEP in common coordinates (mm). These imports retain assembly placement, not Fusion's feature history. New SolidCraft features are editable. The other eight sections are excluded pending review of supplier geometry and source provenance. Some imported material labels (e.g. `Stahl`) are placeholders. Do not use them as material specifications or for mass estimates. See the [repository licence](../../LICENSE).
+
+## Restore without an Arrow account
+
+From the repository root, with Python 3.9 or later:
+
+```sh
+python3 pt1.5/cad/restore.py frame frame.sc
+python3 pt1.5/cad/restore.py mounts-and-guides mounts.sc
+```
+
+The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file. The script reads only the selected object from [Arrow Storage](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/c5a1d0c437955ef766d64c6729257f6b61f31ecc9c8479a875f72e888a6e7286) and verifies it before creating a new file. For offline use, save each object under its digest (no extension) in one directory and pass `--objects PATH`. The base URL is in [restore.py](restore.py); append the digest for the desired section.
+
+## Contribute
+
+Work on one section at a time. Keep the original import, file name, placement and blob reference intact. Add features on top, check the result in the editor, and propose the changed JSON in a PR. Describe the reason for the change and the checks you ran. Do not commit STEP payloads, generated packages or caches. Replacement imports need a separate source and redistribution review.
+
+## Linked components
+
+Activate the component at the placement you want to edit before adding a feature. An edit to a shared definition affects every placement. The original STEP objects stay intact. The editable documents determine which imported bodies to reuse and how to place them.
+
+| Section | Shared definition | Placements |
+| --- | --- | ---: |
+| Frame | `ST-ADAPT-003` folding arm adapter (three bodies together) | 6 |
+| Frame | `ST-PLATE-001` top plate (rear turned over) | 2 |
+| Frame | `ST-PLATE-003` bottom plate (rear rotated 180° in plane) | 2 |
+| Frame | `ST-TUBE-001` long frame tube | 2 |
+| Frame | `ST-TUBE-002` cross tube | 2 |
+| Mounts and guides | `ST-MOUNT-004-BatGuide_v4_B` battery guide | 6 |
+
+**Bottom plate change:** The front plate is the reference. The rear now uses its hole pattern, shifting six rear hole centers by 0.01 mm compared with the raw import. Diameters are unchanged. The table uses assembly coordinates (mm) and signs for both sides of the centerline.
+
+| Diameter | Original rear (X, Y) | Linked rear (X, Y) |
+| ---: | --- | --- |
+| 4.5 | (−335, −865) | (−335, −864.99) |
+| 4.5 | (−226.99, −973) | (−227, −973) |
+| 4.1 | (−72.88, −602) | (−72.87, −602) |
+| 4.1 | (72.87, −602) | (72.88, −602) |
+| 4.5 | (227, −973) | (226.99, −973) |
+| 4.5 | (335, −864.99) | (335, −865) |
+
+If your draft predates these links, download it before starting a fresh copy. Reapply your feature to the shared component; old drafts still refer to separate definitions.
+
+### Verify linked edits
+
+From the repository root, with SolidCraft CLI (tested with 0.65.0):
+
+```sh
+python3 -B pt1.5/cad/check_links.py
+```
+
+Use `--cli PATH` for a local executable, `--objects PATH` for offline use or `--section frame` to check only the frame. The check scales one body per shared definition by 1% in temporary copies, then saves and reopens them. Expect 14 changed frame bodies (one per adapter, both pairs of plates and both pairs of tubes) and six changed guides. It does not edit the source or test manufacturing fit.
