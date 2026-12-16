@@ -1,0 +1,58 @@
+name: Caribou geometry
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cad/solidcraft/**'
+      - 'pt1.5/cad/solidcraft/**'
+      - 'cad/assembly.json'
+      - 'pt1.5/cad/assembly.json'
+      - '.github/workflows/solidcraft.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geometry-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    name: Rebuild Caribou solids
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      PR: ${{ github.event.pull_request.number }}
+      CHECKER: a5fbe93d55a62b78d15442c62c2a6083f18b9232
+      DIGEST: 53220e66499cc45e43de18cbe78198093cf4ac36161aad0e910f013d275b73f5
+    steps:
+      - name: Fetch exact revisions without checking out or running PR code
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --bare --quiet "$RUNNER_TEMP/geometry.git"
+          cd "$RUNNER_TEMP/geometry.git"
+          git remote add origin https://github.com/Arrow-air/project-caribou.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$BASE_SHA" "refs/pull/$PR/head:refs/heads/proposal"
+          test "$(git rev-parse refs/heads/proposal)" = "$HEAD_SHA"
+
+      - name: Check immutable imports and rebuild both sections with SolidCraft 0.65.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/geometry.git"
+          curl --fail --silent --show-error --location --max-time 35 \
+            "https://raw.githubusercontent.com/Arrow-air/arrow-superapp/$CHECKER/app/scripts/cad/check/verify.py" -o verify.py
+          printf '%s  verify.py\n' "$DIGEST" | sha256sum --check -
+          python3 -I verify.py ci "$BASE_SHA" "$HEAD_SHA" | tee report.txt
+          {
+            echo '### SolidCraft rebuild'
+            echo '~~~'
+            cat report.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
