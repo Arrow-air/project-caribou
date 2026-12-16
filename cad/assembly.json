@@ -1,0 +1,22 @@
+{
+  "format": "arrow-assembly/1",
+  "name": "Caribou PT1.5",
+  "units": "mm",
+  "placement": "shared assembly coordinates",
+  "sections": [
+    {
+      "id": "frame",
+      "source": "solidcraft/frame.json",
+      "label": "Frame",
+      "sha256": "c5a1d0c437955ef766d64c6729257f6b61f31ecc9c8479a875f72e888a6e7286",
+      "bytes": 8373427
+    },
+    {
+      "id": "mounts-and-guides",
+      "source": "solidcraft/mounts-and-guides.json",
+      "label": "Mounts and guides",
+      "sha256": "4210048d5d627e3bb41d364104cca5e2dc3ee51c03c923b5c5055fdf1bfe8106",
+      "bytes": 2883878
+    }
+  ]
+}
