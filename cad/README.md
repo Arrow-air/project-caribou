@@ -23,3 +23,17 @@ The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file.
 ## Contribute
 
 Work on one section at a time. Keep the original import, file name, placement and blob reference intact. Add features on top, check the result in the editor, and propose the changed JSON in a PR. Describe the reason for the change and the checks you ran. Do not commit STEP payloads, generated packages or caches. Replacement imports need a separate source and redistribution review.
+
+## Linked battery guides
+
+In **Mounts and guides**, the six `ST-MOUNT-004-BatGuide_v4_B` placements share one component. Activate the guide component at any placement before adding a feature. A component edit affects all six guides, including the three rotated placements on the other side. The assembly still has 20 bodies. Linking changes neither the STEP object nor the cable path.
+
+If your draft predates the link, download it before starting a fresh copy. Reapply the feature to the shared component; old drafts still refer to the separate definitions.
+
+To check this baseline with SolidCraft CLI (tested with 0.65.0), run:
+
+```sh
+python3 -B cad/check_guides.py
+```
+
+Use `--cli PATH` for a local executable or `--objects PATH` for offline use. The check scales a guide by 1% in a temporary copy, saves and reopens it, and verifies that only the six guides changed. It never writes the test edit to the source.
