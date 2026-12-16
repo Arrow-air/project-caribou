@@ -1,13 +1,18 @@
 # Caribou PT1.5 — mechanical CAD beta
 
-Open [SolidCraft](https://cad.arrowair.com) and load a restored section, or edit it in Arrow Shared CAD once the beta is enabled. This is a design review baseline, **not** a complete assembly or manufacturing release.
+[Download the 173-body airframe baseline](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/81606ebb482f8c429a0f91a6a33cca0429c46189def4071bcdfa0206973bbed8?download=Caribou-PT15-Airframe-173.sc) (8.5 MB, SolidCraft .sc) or [open Arrow Shared CAD](https://app.arrowair.com/#/caribou/overview/cad). The download combines the three imports in one editable document. It is a fixed snapshot, not a live copy of later changes to these sections. This is a design review baseline, **not** a complete assembly or manufacturing release.
 
 | Section | Baseline bodies | Contents |
 | --- | ---: | --- |
 | [Frame](solidcraft/frame.json) | 63 | Plates, tubes, clamps and adapters |
 | [Mounts and guides](solidcraft/mounts-and-guides.json) | 20 | Mounts, battery guides and latches |
+| [Landing gear](solidcraft/landing-gear.json) | 90 | Corner plates, tubes, seats, tees and end caps |
 
-The source is Arrow's PT1.5 Fusion assembly, exported as STEP in common coordinates (mm). These imports retain assembly placement, not Fusion's feature history. New SolidCraft features are editable. The other eight sections are excluded pending review of supplier geometry and source provenance. Some imported material labels (e.g. `Stahl`) are placeholders. Do not use them as material specifications or for mass estimates. See the [repository licence](../../LICENSE).
+The source is Arrow's PT1.5 Fusion assembly, exported as STEP in common coordinates (mm). These imports retain assembly placement, not Fusion's feature history. New SolidCraft features are editable. The other seven sections are excluded pending review of supplier geometry and source provenance. Some imported material labels (e.g. `Stahl`) are placeholders. Do not use them as material specifications or for mass estimates. See the [repository licence](../../LICENSE).
+
+### Baseline review notes
+
+The combined model has 173 closed solids. SolidCraft 0.65.0 reports two existing import warnings (frame and mounts), none for the landing gear. An interference check found 22 overlapping pairs **within** the landing gear and five in the existing frame and mounts. No landing-gear part overlapped the other two sections in that check. These are observations about the source model, not a clearance or fit certification.
 
 ## Restore without an Arrow account
 
@@ -16,6 +21,7 @@ From the repository root, with Python 3.9 or later:
 ```sh
 python3 pt1.5/cad/restore.py frame frame.sc
 python3 pt1.5/cad/restore.py mounts-and-guides mounts.sc
+python3 pt1.5/cad/restore.py landing-gear landing-gear.sc
 ```
 
 The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file. The script reads only the selected object from [Arrow Storage](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/c5a1d0c437955ef766d64c6729257f6b61f31ecc9c8479a875f72e888a6e7286) and verifies it before creating a new file. For offline use, save each object under its digest (no extension) in one directory and pass `--objects PATH`. The base URL is in [restore.py](restore.py); append the digest for the desired section.
@@ -58,4 +64,4 @@ From the repository root, with SolidCraft CLI (tested with 0.65.0):
 python3 -B pt1.5/cad/check_links.py
 ```
 
-Use `--cli PATH` for a local executable, `--objects PATH` for offline use or `--section frame` to check only the frame. The check scales one body per shared definition by 1% in temporary copies, then saves and reopens them. Expect 14 changed frame bodies (one per adapter, both pairs of plates and both pairs of tubes) and six changed guides. It does not edit the source or test manufacturing fit.
+Use `--cli PATH` for a local executable, `--objects PATH` for offline use or `--section frame` to check only the frame. This test covers the frame and mounts, not the landing gear. It scales one body per shared definition by 1% in temporary copies, then saves and reopens them. Expect 14 changed frame bodies (one per adapter, both pairs of plates and both pairs of tubes) and six changed guides. It does not edit the source or test manufacturing fit.

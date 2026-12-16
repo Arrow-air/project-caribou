@@ -17,6 +17,13 @@
       "label": "Mounts and guides",
       "sha256": "4210048d5d627e3bb41d364104cca5e2dc3ee51c03c923b5c5055fdf1bfe8106",
       "bytes": 2883878
+    },
+    {
+      "id": "landing-gear",
+      "source": "solidcraft/landing-gear.json",
+      "label": "Landing gear",
+      "sha256": "83b2e96486040ffd8e614f7e18fb79b7eedbb3fd4af8d57b7194c065bbc40d2f",
+      "bytes": 2796169
     }
   ]
 }

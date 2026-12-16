@@ -26,8 +26,8 @@ jobs:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       PR: ${{ github.event.pull_request.number }}
-      CHECKER: a5fbe93d55a62b78d15442c62c2a6083f18b9232
-      DIGEST: 53220e66499cc45e43de18cbe78198093cf4ac36161aad0e910f013d275b73f5
+      CHECKER: 43f7ff985cec3843eeaa2295b079f2eb11e54829
+      DIGEST: 0453c37b4d6cadfb80d310acb2fb1f0407c1c92cea39f733f84e899fc7dd28c3
     steps:
       - name: Fetch exact revisions without checking out or running PR code
         shell: bash
@@ -41,7 +41,7 @@ jobs:
           git fetch --filter=blob:none --no-tags --depth=1 origin "$BASE_SHA" "refs/pull/$PR/head:refs/heads/proposal"
           test "$(git rev-parse refs/heads/proposal)" = "$HEAD_SHA"
 
-      - name: Check immutable imports and rebuild both sections with SolidCraft 0.65.0
+      - name: Check immutable imports and rebuild all three sections with SolidCraft 0.65.0
         shell: bash
         run: |
           set -euo pipefail

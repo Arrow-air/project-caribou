@@ -42,7 +42,7 @@ def restore(name, target, objects):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("section", choices=["frame", "mounts-and-guides"])
+    cli.add_argument("section", choices=["frame", "mounts-and-guides", "landing-gear"])
     cli.add_argument("output", type=Path, help="New .sc file (never overwritten)")
     cli.add_argument("--objects", type=Path, help="Offline directory of objects by digest")
     args = cli.parse_args()
