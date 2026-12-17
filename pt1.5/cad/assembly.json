@@ -8,22 +8,22 @@
       "id": "frame",
       "source": "solidcraft/frame.json",
       "label": "Frame",
-      "sha256": "c5a1d0c437955ef766d64c6729257f6b61f31ecc9c8479a875f72e888a6e7286",
-      "bytes": 8373427
+      "sha256": "0f66c4162ffb75825a98ced725011976f0fee678287e9e15fbf3417a78bedb00",
+      "bytes": 12867367
     },
     {
       "id": "mounts-and-guides",
       "source": "solidcraft/mounts-and-guides.json",
       "label": "Mounts and guides",
-      "sha256": "4210048d5d627e3bb41d364104cca5e2dc3ee51c03c923b5c5055fdf1bfe8106",
-      "bytes": 2883878
+      "sha256": "d5417e9ae958ee76a9bd387714f9011a82ac7bf2187b4d8424e0228a4099e7b1",
+      "bytes": 1449435
     },
     {
       "id": "landing-gear",
       "source": "solidcraft/landing-gear.json",
       "label": "Landing gear",
-      "sha256": "83b2e96486040ffd8e614f7e18fb79b7eedbb3fd4af8d57b7194c065bbc40d2f",
-      "bytes": 2796169
+      "sha256": "71e0ce469625b860b422f488417d26b9875fea5c656154a890229025a3c54575",
+      "bytes": 7844412
     },
     {
       "id": "propulsion",
@@ -38,8 +38,8 @@
       "source": "solidcraft/power.json",
       "label": "Power",
       "kind": "records",
-      "sha256": "2b4fac92c3705147bbe4e0805e7a0ce5e71f826cce92e63e53ae639a4365253b",
-      "bytes": 139403313
+      "sha256": "9fb80777a14af1102a3b1d2e37c825eb84ddfc2b8518fdecfb0d2691eaab22dd",
+      "bytes": 146007280
     },
     {
       "id": "avionics",
@@ -70,8 +70,8 @@
       "source": "solidcraft/fasteners.json",
       "label": "Fasteners",
       "kind": "records",
-      "sha256": "8030edef86f60e10817a89df3b45a1d6924943dff43e97cdbe84ed60edda22f6",
-      "bytes": 55902823
+      "sha256": "c1380d34578b2648d44022ca9a7098c1898b46fa5b8716f196be0b2013088101",
+      "bytes": 25700801
     },
     {
       "id": "longshot",

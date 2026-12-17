@@ -1,6 +1,6 @@
 # Caribou PT1.5 in SolidCraft
 
-[Download the complete aircraft](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/d6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819?download=Caribou-PT15-Full.sc) (99 MB). Use **File > Open** in desktop SolidCraft. This is one self-contained assembly with ten internal sections. The full file does not use the schematic markers below. Use the model tree to hide or activate sections. Save changes to a separate file. This is a snapshot, not a live link to the repository or a single-section draft.
+[Download the complete aircraft](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/75aab957b69cd4ed6b333f31ec34f9d86c1812713623c168615ce31038a7d559?download=Caribou-PT15-Full.sc) (91 MB). Use **File > Open** in desktop SolidCraft. This is one self-contained assembly with ten internal sections. The full file does not use the schematic markers below. Use the model tree to hide or activate sections. Save changes to a separate file. This is a snapshot, not a live link to the repository or a single-section draft.
 
 The complete model is large enough to exceed browser storage or model cache limits. Opening it can take a while because SolidCraft has to rebuild it. Use the [lightweight layout](#lightweight-layout-reference) for a quick look.
 
@@ -8,21 +8,21 @@ The complete model is large enough to exceed browser storage or model cache limi
 | --- | ---: | ---: |
 | 01 Frame | 63 | 0 |
 | 02 Propulsion | 1,086 | 6 |
-| 03 Power | 5,987 | 8,568 |
+| 03 Power | 5,988 | 8,568 |
 | 04 Avionics | 2,523 | 295 |
 | 05 Sensors | 20 | 0 |
 | 06 Mounts and guides | 20 | 0 |
-| 07 Landing gear | 90 | 0 |
+| 07 Landing gear | 43 | 0 |
 | 08 Harness | 1,940 | 0 |
-| 09 Fasteners | 1,288 | 0 |
+| 09 Fasteners | 1,270 | 0 |
 | 10 Longshot | 856 | 0 |
-| **Total** | **13,873** | **8,869** |
+| **Total** | **13,809** | **8,869** |
 
-The model uses the editable 173-body airframe with shared part definitions and the other seven detailed sections from the saved Fusion v42 revision 2. It retains five visible batteries and the separate Longshot group as saved. The hidden battery is excluded. Parts supplied by others are included within this assembly, not as a separate library. This download does not grant new rights in third-party designs.
+The model is the 17 Dec 2026 baseline: Julius's STEP export of the build site's state (see [the CAD README](../README.md#source-the-17-dec-2026-baseline-the-last-import-from-fusion)), with the editable 126-body airframe and its shared part definitions. Propulsion, avionics, sensors, harness and Longshot are the same sections as in the 15–16 Dec release. All six batteries are shown. Parts supplied by others are included within this assembly, not as a separate library. This download does not grant new rights in third-party designs.
 
-Verified with SolidCraft 0.65.0. All 22,742 bodies reopened. Placed solid bounds and volumes and sheet bounds were checked against the source. Changing one shared frame tube in a test copy updated its six placements, leaving the other 22,736 bodies unchanged after reopening. The imported geometry does not restore Fusion history, constraints or material specifications. Existing import warnings and overlap flags remain. **For design review, not a manufacturing or flight release.**
+Verified with SolidCraft 0.65.0 and 0.67.0. All 22,678 bodies reopened. Placed solid positions and volumes were checked against the STEP (OpenCascade), and the five unchanged sections split from this file byte for byte as before. The imported geometry does not restore Fusion history, constraints or material specifications. Existing import warnings and overlap flags remain. **For design review, not a manufacturing or flight release.**
 
-SHA-256 of the complete file: `d6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819`.
+SHA-256 of the complete file: `75aab957b69cd4ed6b333f31ec34f9d86c1812713623c168615ce31038a7d559`. The 15–16 Dec release (`d6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819`, 22,742 bodies) stays available for older revisions.
 
 ## Lightweight layout reference
 
@@ -42,7 +42,7 @@ The lightweight file contains 173 original airframe bodies and **36 schematic ma
 
 ### Layout data source and limits
 
-[placements.csv](placements.csv) comes from the saved PT1.5 Fusion v42 full assembly, revision 2, not a mix of newer part revisions. The 1,456 rows summarize 13,700 visible solids outside the airframe. Surfaces and hidden parts are excluded. This is a snapshot, not a survey of the physical build. Do not combine the coordinates with those in a different tracker revision.
+[placements.csv](placements.csv) comes from the saved PT1.5 Fusion v42 full assembly, revision 2, not a mix of newer part revisions. It predates the 17 Dec baseline: landing gear, fastener and battery positions there are the earlier ones. The 1,456 rows summarize 13,700 visible solids outside the airframe. Surfaces and hidden parts are excluded. This is a snapshot, not a survey of the physical build. Do not combine the coordinates with those in a different tracker revision.
 
 All measurements use the original assembly coordinates in mm. Each group is the union of the axis-aligned bounds of its visible solids. XYZ denotes the centre of that box, not the centre of mass or a mounting point. The last three fields are the box spans. Values are rounded to 0.01 mm. Indexes are local to each kind, not part numbers. The motor symbols, ring thickness and optional marker sizes are illustrative. The rings indicate nominal diameter, not tested clearance.
 

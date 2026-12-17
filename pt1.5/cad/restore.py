@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 STORE = "https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/"
 
 
-ARCHIVE = 'd6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819'
+ARCHIVE = '75aab957b69cd4ed6b333f31ec34f9d86c1812713623c168615ce31038a7d559'
 ASSEMBLIES = 'https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/'
 EMPTY = hashlib.sha256(b"").hexdigest()
 
@@ -23,8 +23,8 @@ def aircraft_record(key, size, objects):
     else:
         stream = urllib.request.urlopen(ASSEMBLIES + ARCHIVE, timeout=120)
     with stream:
-        data = stream.read(98855959)
-    if len(data) != 98855958 or hashlib.sha256(data).hexdigest() != ARCHIVE:
+        data = stream.read(90577025)
+    if len(data) != 90577024 or hashlib.sha256(data).hexdigest() != ARCHIVE:
         raise ValueError("Aircraft length or SHA-256 mismatch")
     with zipfile.ZipFile(io.BytesIO(data)) as package:
         member = f"blobs/{key}.records"

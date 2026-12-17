@@ -21,7 +21,25 @@ SECTIONS = {
         "ST-TUBE-002-": (2, 1),
     }),
     "mounts-and-guides": (20, {"ST-MOUNT-004-BatGuide_v4_B": (6, 1)}),
+    "landing-gear": (43, {
+        "ST-LG-009-": (6, 1),
+        "ST-LG-011-": (6, 1),
+        "ST-LG-012-": (6, 1),
+        "ST-LG-028-": (4, 1),
+    }),
 }
+
+
+def same(a, b):
+    """Equal measurements: counts exactly; lengths, areas and volumes within 1e-9 (relative or
+    absolute). A save and reopen can move a bound by about 1e-13 mm from one run to the next."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9)
+    return a == b
 
 
 def inspect(cli, model, count):
@@ -79,7 +97,7 @@ def check(cli, objects, work, section):
                 raise ValueError(f"Edit not propagated to {name}")
         else:
             for key in ("volume_mm3", "area_mm2", "bbox", "center_of_mass", "faces", "edges", "vertices"):
-                if old[key] != new[key]:
+                if not same(old[key], new[key]):
                     raise ValueError(f"Unexpected change to {name}: {key}")
     print(f"{section}: {len(expected)} changed, {count - len(expected)} unchanged after save and reopen.")
 
@@ -88,7 +106,7 @@ def main(default=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", default="solidcraft-cli", help="SolidCraft CLI executable")
     parser.add_argument("--objects", type=Path, help="Offline directory of objects by digest")
-    parser.add_argument("--section", choices=SECTIONS, default=default, help="By default check both sections")
+    parser.add_argument("--section", choices=SECTIONS, default=default, help="By default check all three sections")
     args = parser.parse_args()
     sections = [args.section] if args.section else SECTIONS
     for section in sections:
