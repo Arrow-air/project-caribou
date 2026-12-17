@@ -30,6 +30,8 @@ The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file.
 
 Work on one section at a time. Keep the original import, file name, placement and blob reference intact. Add features on top, check the result in the editor, and propose the changed JSON in a PR. Describe the reason for the change and the checks you ran. Do not commit STEP payloads, generated packages or caches. Replacement imports need a separate source and redistribution review.
 
+Julius and Alperen review CAD pull requests (Thomas is the backup) and aim to respond within 3 days. A first-time contributor's checks start after a maintainer approves them.
+
 ## Linked components
 
 Activate the component at the placement you want to edit before adding a feature. An edit to a shared definition affects every placement. The original STEP objects stay intact. The editable documents determine which imported bodies to reuse and how to place them.
