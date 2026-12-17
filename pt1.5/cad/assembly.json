@@ -24,6 +24,62 @@
       "label": "Landing gear",
       "sha256": "83b2e96486040ffd8e614f7e18fb79b7eedbb3fd4af8d57b7194c065bbc40d2f",
       "bytes": 2796169
+    },
+    {
+      "id": "propulsion",
+      "source": "solidcraft/propulsion.json",
+      "label": "Propulsion",
+      "kind": "records",
+      "sha256": "502185dc449322b73944ef4c9524c5d4c19bd09ff607f33320ab4e85e83e0906",
+      "bytes": 111266912
+    },
+    {
+      "id": "power",
+      "source": "solidcraft/power.json",
+      "label": "Power",
+      "kind": "records",
+      "sha256": "2b4fac92c3705147bbe4e0805e7a0ce5e71f826cce92e63e53ae639a4365253b",
+      "bytes": 139403313
+    },
+    {
+      "id": "avionics",
+      "source": "solidcraft/avionics.json",
+      "label": "Avionics",
+      "kind": "records",
+      "sha256": "facb04c3069a55eccbf6968c662e3b11ad17a377e8bad3c83af81495c2673d1c",
+      "bytes": 128929779
+    },
+    {
+      "id": "sensors",
+      "source": "solidcraft/sensors.json",
+      "label": "Sensors",
+      "kind": "records",
+      "sha256": "fd1f5f5075a3907c20873aba288f022b824ce56a77716472436d334cf885bbdf",
+      "bytes": 7790123
+    },
+    {
+      "id": "harness",
+      "source": "solidcraft/harness.json",
+      "label": "Harness",
+      "kind": "records",
+      "sha256": "68602eb1b75449730fa102aaf5fa1e0b93bc9983982b0294b66a57531d05dc7a",
+      "bytes": 19949581
+    },
+    {
+      "id": "fasteners",
+      "source": "solidcraft/fasteners.json",
+      "label": "Fasteners",
+      "kind": "records",
+      "sha256": "8030edef86f60e10817a89df3b45a1d6924943dff43e97cdbe84ed60edda22f6",
+      "bytes": 55902823
+    },
+    {
+      "id": "longshot",
+      "source": "solidcraft/longshot.json",
+      "label": "Longshot",
+      "kind": "records",
+      "sha256": "640e92867d07f97334a30c252ec946ed383e3d64fd2d58ae2e2a6ec2b139ba85",
+      "bytes": 46970323
     }
   ]
 }
