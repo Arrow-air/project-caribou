@@ -40,7 +40,7 @@ Each section was imported with SolidCraft CLI 0.65.0, as the earlier sections we
 
 ### Baseline review notes
 
-The first three sections make up the 126-solid airframe. The complete model contains 13,809 closed bodies and 8,869 sheets. SolidCraft reports the export's tolerance warnings as import warnings in each section. These are observations about the source model, not a clearance or fit certification.
+The first three sections make up the 126-solid airframe. The complete model contains 13,809 closed bodies and 8,869 sheets. SolidCraft reports the export's tolerance warnings as import warnings in each section. An interference check of the airframe (SolidCraft 0.67.0) found 16 overlapping pairs **within** the landing gear (each rope in its sleeve, the foam on the skid tubes, each seat on its base plate), four between frame and mounts and three within the frame (two of them the new folding adapter against the mid adapter). 26 rope-to-tee pairs could not be checked: the boolean fails where the ropes, drawn as rods, pass through the tees' cross holes. No landing-gear part overlapped the frame or mounts. These are observations about the source model, not a clearance or fit certification.
 
 ## Restore without an Arrow account
 
