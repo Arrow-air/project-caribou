@@ -18,8 +18,10 @@ EMPTY = hashlib.sha256(b"").hexdigest()
 
 
 def aircraft_record(key, size, objects):
-    stream = ((objects / ARCHIVE).open("rb") if objects else
-              urllib.request.urlopen(ASSEMBLIES + ARCHIVE, timeout=120))
+    if objects:
+        stream = (objects / ARCHIVE).open("rb")
+    else:
+        stream = urllib.request.urlopen(ASSEMBLIES + ARCHIVE, timeout=120)
     with stream:
         data = stream.read(98855959)
     if len(data) != 98855958 or hashlib.sha256(data).hexdigest() != ARCHIVE:
