@@ -46,9 +46,21 @@ For the three airframe sections: The [manifest](assembly.json) pins the byte cou
 
 ## Contribute
 
-Work on one section at a time. Keep the original import, file name, placement and blob reference intact. Add features on top, check the result in the editor, and propose the changed JSON in a PR. Describe the reason for the change and the checks you ran. Do not commit STEP payloads, generated packages or caches. Replacement imports need a separate source and redistribution review.
+Work on one section at a time. Keep the original import as it is: its file name, blob reference, imported bodies and their STEP offsets. On top of it you can add features, add parts and move parts. Check the result in the editor and propose the changed JSON in a PR. Describe the reason for the change and the checks you ran. Do not commit STEP payloads, generated packages or caches. A replacement or additional import needs a separate source and redistribution review.
 
 Julius and Alperen review CAD pull requests (Thomas is the backup) and aim to respond within 3 days. A first-time contributor's checks start after a maintainer approves them.
+
+### New parts and moves
+
+The CAD check accepts these changes, made in [Arrow Shared CAD](https://app.arrowair.com/#/caribou/overview/cad) (Edit a copy) or desktop SolidCraft:
+
+- **New part:** New Component in the section, then sketch, extrude and other features. Name it with its part number (`ST-MOUNT-006-Bay_Plate`); a color and part properties are fine. Its geometry comes from SolidCraft features: no new imports, files or links.
+- **Move:** move or drag any placement, imported parts included: a plain move and turn, no scale or mirror. Frame, Mounts and guides and Landing gear hold their imported parts in one rigid group: choose **Unlock Contents** on the section first. The PR summary names the unlocked group.
+- **Another placement:** Copy (paste as an instance) of a part with its own bodies, such as a seventh battery guide, or of a new part.
+- **Joints:** a joint or Rigid Group that attaches a new part.
+- **Make this one independent** in Arrow Shared CAD, as before.
+
+Deleting parts or placements, renaming or re-parenting existing ones and new rigid groups are refused. The PR's change summary lists new parts, moves (mm and degrees) and added placements. Check them with Review in 3D before approving. Limits per PR: 64 new parts, 256 new placements, 256 new joints.
 
 ## Linked components
 
