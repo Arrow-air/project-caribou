@@ -1,5 +1,10 @@
 # Caribou PT1.5 — mechanical CAD beta
 
+[Download the complete aircraft · 22,742 bodies · 99 MB](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/d6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819?download=Caribou-PT15-Full.sc) · [Lightweight layout](layout/) · [Open Shared CAD](https://app.arrowair.com/#/caribou/overview/cad)
+
+The complete download is a fixed release. The ten editable sections below share its coordinates.
+For the latest changes, restore the relevant section at the Git revision you want.
+
 [Download the 173-body airframe baseline](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/81606ebb482f8c429a0f91a6a33cca0429c46189def4071bcdfa0206973bbed8?download=Caribou-PT15-Airframe-173.sc) (8.5 MB, SolidCraft .sc) or [open Arrow Shared CAD](https://app.arrowair.com/#/caribou/overview/cad). The download combines the three imports in one editable document. It is a fixed snapshot, not a live copy of later changes to these sections. This is a design review baseline, **not** a complete assembly or manufacturing release.
 
 | Section | Baseline bodies | Contents |
@@ -7,12 +12,19 @@
 | [Frame](solidcraft/frame.json) | 63 | Plates, tubes, clamps and adapters |
 | [Mounts and guides](solidcraft/mounts-and-guides.json) | 20 | Mounts, battery guides and latches |
 | [Landing gear](solidcraft/landing-gear.json) | 90 | Corner plates, tubes, seats, tees and end caps |
+| [Propulsion](solidcraft/propulsion.json) | 1092 | 02 Propulsion (including 6 sheets) |
+| [Power](solidcraft/power.json) | 14555 | 03 Power (including 8568 sheets) |
+| [Avionics](solidcraft/avionics.json) | 2818 | 04 Avionics CMAIN (including 295 sheets) |
+| [Sensors](solidcraft/sensors.json) | 20 | 05 Sensors |
+| [Harness](solidcraft/harness.json) | 1940 | 08 Harness |
+| [Fasteners](solidcraft/fasteners.json) | 1288 | 09 Fasteners |
+| [Longshot](solidcraft/longshot.json) | 856 | 10 Longshot |
 
 The source is Arrow's PT1.5 Fusion assembly, exported as STEP in common coordinates (mm). These imports retain assembly placement, not Fusion's feature history. New SolidCraft features are editable. The other seven sections are excluded pending review of supplier geometry and source provenance. Some imported material labels (e.g. `Stahl`) are placeholders. Do not use them as material specifications or for mass estimates. See the [repository licence](../../LICENSE).
 
 ### Baseline review notes
 
-The combined model has 173 closed solids. SolidCraft 0.65.0 reports two existing import warnings (frame and mounts), none for the landing gear. An interference check found 22 overlapping pairs **within** the landing gear and five in the existing frame and mounts. No landing-gear part overlapped the other two sections in that check. These are observations about the source model, not a clearance or fit certification.
+The first three sections make up the 173-solid airframe. The complete model contains 13,873 closed bodies and 8,869 sheets. SolidCraft 0.65.0 reports two existing import warnings (frame and mounts), none for the landing gear. An interference check found 22 overlapping pairs **within** the landing gear and five in the existing frame and mounts. No landing-gear part overlapped the other two sections in that check. These are observations about the source model, not a clearance or fit certification.
 
 ## Restore without an Arrow account
 
@@ -22,9 +34,15 @@ From the repository root, with Python 3.9 or later:
 python3 pt1.5/cad/restore.py frame frame.sc
 python3 pt1.5/cad/restore.py mounts-and-guides mounts.sc
 python3 pt1.5/cad/restore.py landing-gear landing-gear.sc
+python3 pt1.5/cad/restore.py sensors sensors.sc
 ```
 
-The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file. The script reads only the selected object from [Arrow Storage](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/c5a1d0c437955ef766d64c6729257f6b61f31ecc9c8479a875f72e888a6e7286) and verifies it before creating a new file. For offline use, save each object under its digest (no extension) in one directory and pass `--objects PATH`. The base URL is in [restore.py](restore.py); append the digest for the desired section.
+The seven native sections (propulsion, power, avionics, sensors, harness, fasteners, longshot)
+reference records in the complete release, not a second library of parts. Restore verifies the archive
+and the selected record. For offline restore, name the downloaded aircraft after its SHA-256
+(`d6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819`) in the `--objects` directory.
+
+For the three airframe sections: The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file. The script reads only the selected object from [Arrow Storage](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/c5a1d0c437955ef766d64c6729257f6b61f31ecc9c8479a875f72e888a6e7286) and verifies it before creating a new file. For offline use, save each object under its digest (no extension) in one directory and pass `--objects PATH`. The base URL is in [restore.py](restore.py); append the digest for the desired section.
 
 ## Contribute
 
