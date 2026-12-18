@@ -1,14 +1,11 @@
 name: Caribou geometry
 
+# Every pull request, with no paths filter: a required check has to report on each one. Arrow's
+# shared check compares a pull request with its merge base and passes in seconds when no CAD
+# section changed.
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'cad/solidcraft/**'
-      - 'pt1.5/cad/solidcraft/**'
-      - 'cad/assembly.json'
-      - 'pt1.5/cad/assembly.json'
-      - '.github/workflows/solidcraft.yml'
 
 permissions:
   contents: read
