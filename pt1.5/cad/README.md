@@ -1,8 +1,8 @@
 # Caribou PT1.5 — mechanical CAD beta
 
-[Download the complete aircraft · 22,678 bodies · 91 MB](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/7ff1754f8b2b0ff3c3cb8053e908b7ba4cf0998a199d453a1357c1287bc69c1d?download=Caribou-PT15-Full.sc) · [Lightweight layout](layout/) · [Open Shared CAD](https://app.arrowair.com/#/caribou/overview/cad)
+[Download the complete aircraft · 21,822 bodies · 83 MB](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/59a6169727c10d079522c4421594e391924417a31eb39ac24a03e47ac6deaffa?download=Caribou-PT15-Full.sc) · [Lightweight layout](layout/) · [Open Shared CAD](https://app.arrowair.com/#/caribou/overview/cad)
 
-The complete download is a fixed release. The ten editable sections below share its coordinates.
+The complete download is a fixed release. The nine editable sections below share its coordinates.
 For the latest changes, restore the relevant section at the Git revision you want.
 
 [Download the 126-body airframe baseline](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/170429d1f8744f9c8f1b77fab3201a5c2e60aeee2f8f9e554453ec052070e9b5?download=Caribou-PT15-Airframe-126.sc) (3.9 MB, SolidCraft .sc) or [open Arrow Shared CAD](https://app.arrowair.com/#/caribou/overview/cad). The download combines the three imports in one editable document. It is a fixed snapshot, not a live copy of later changes to these sections. This is a design review baseline, **not** a complete assembly or manufacturing release.
@@ -18,7 +18,6 @@ For the latest changes, restore the relevant section at the Git revision you wan
 | [Sensors](solidcraft/sensors.json) | 20 | 05 Sensors |
 | [Harness](solidcraft/harness.json) | 1940 | 08 Harness |
 | [Fasteners](solidcraft/fasteners.json) | 1270 | 09 Fasteners |
-| [Longshot](solidcraft/longshot.json) | 856 | 10 Longshot |
 
 These imports retain assembly placement (common coordinates, mm), not Fusion's feature history. New SolidCraft features are editable. Some imported material labels (e.g. `Stahl`) are placeholders. Do not use them as material specifications or for mass estimates. See the [repository licence](../../LICENSE).
 
@@ -34,13 +33,15 @@ They come from Julius's STEP export of the build site's state: `Caribou_PT1.5_fu
 - **Power:** EL-PASSIVE-001 heatsink plate 0.187 in (4.75 mm) with countersunk holes and EL-PASSIVE-003 heatsink with the two M3 holes, in all six CBC systems. The export updated only one of them; at Julius's request (18 Dec) the other five placements use that system's definition, so all six are the same. The sixth battery, hidden in Fusion before, is shown.
 - **Fasteners:** removed ST-FAST-016, -017, -020 and -026 (and the M4x12, M6x35, nyloc M6 and DIN 125 M6 parts of the old wire anchors); new ST-FAST-052 M4x16 (24), -053 M4x35 (12), -054 BHCS M8x15 (12), -058 disc spring M8 (12), -059 FHCS M4x14 (24); -001, -019, -021 and -024 moved; -029 nyloc M4 now 36. The new fasteners are drawn from outlines (head and shank, no thread) and the ropes as 3.2 mm rods.
 
-Propulsion, avionics, sensors and harness are unchanged (byte-identical documents and geometry). Longshot is not in that STEP and stays as before.
+Propulsion, avionics, sensors and harness are unchanged (byte-identical documents and geometry).
+
+**Section 10 removed (18 Dec 2026):** at Julius's request, the Longshot section (the Longshot test battery pack, 856 bodies) is no longer part of the model. It sat in the battery bay where the sixth Tattu pack is now shown, and Julius's STEP has no Longshot: the section had been carried over from the 15–16 Dec release. The complete download is a new release without it; nothing else changed. The 17 Dec release with it (`7ff1754f8b2b0ff3c3cb8053e908b7ba4cf0998a199d453a1357c1287bc69c1d`, 22,678 bodies) stays available for older revisions.
 
 Each section was imported with SolidCraft CLI 0.65.0, as the earlier sections were, and checked against the STEP with OpenCascade (every solid's position and volume; in Power, apart from the five CBC heatsink sets updated on 18 Dec) and with the SolidCraft 0.67.0 that Arrow runs. Two kinds of solids in Power can't be read closed as the export encodes them, so the earlier encoding of the same unchanged parts is used: nine package bodies on the CBC boards (102 placements; their shapes match within 0.005 mm) from the Fusion export of 15 Dec, and the battery from its 15 Dec re-expression (placed six times). Everything else is the export's own geometry.
 
 ### Baseline review notes
 
-The first three sections make up the 126-solid airframe. The complete model contains 13,809 closed bodies and 8,869 sheets. SolidCraft reports the export's tolerance warnings as import warnings in each section. An interference check of the airframe (SolidCraft 0.67.0) found 16 overlapping pairs **within** the landing gear (each rope in its sleeve, the foam on the skid tubes, each seat on its base plate), four between frame and mounts and three within the frame (two of them the new folding adapter against the mid adapter). 26 rope-to-tee pairs could not be checked: the boolean fails where the ropes, drawn as rods, pass through the tees' cross holes. No landing-gear part overlapped the frame or mounts. These are observations about the source model, not a clearance or fit certification.
+The first three sections make up the 126-solid airframe. The complete model contains 12,953 closed bodies and 8,869 sheets. SolidCraft reports the export's tolerance warnings as import warnings in each section. An interference check of the airframe (SolidCraft 0.67.0) found 16 overlapping pairs **within** the landing gear (each rope in its sleeve, the foam on the skid tubes, each seat on its base plate), four between frame and mounts and three within the frame (two of them the new folding adapter against the mid adapter). 26 rope-to-tee pairs could not be checked: the boolean fails where the ropes, drawn as rods, pass through the tees' cross holes. No landing-gear part overlapped the frame or mounts. These are observations about the source model, not a clearance or fit certification.
 
 ## Restore without an Arrow account
 
@@ -53,10 +54,10 @@ python3 pt1.5/cad/restore.py landing-gear landing-gear.sc
 python3 pt1.5/cad/restore.py sensors sensors.sc
 ```
 
-The seven native sections (propulsion, power, avionics, sensors, harness, fasteners, longshot)
+The six native sections (propulsion, power, avionics, sensors, harness, fasteners)
 reference records in the complete release, not a second library of parts. Restore verifies the archive
 and the selected record. For offline restore, name the downloaded aircraft after its SHA-256
-(`7ff1754f8b2b0ff3c3cb8053e908b7ba4cf0998a199d453a1357c1287bc69c1d`) in the `--objects` directory.
+(`59a6169727c10d079522c4421594e391924417a31eb39ac24a03e47ac6deaffa`) in the `--objects` directory.
 
 For the three airframe sections: The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file. The script reads only the selected object from [Arrow Storage](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/0f66c4162ffb75825a98ced725011976f0fee678287e9e15fbf3417a78bedb00) and verifies it before creating a new file. For offline use, save each object under its digest (no extension) in one directory and pass `--objects PATH`. The base URL is in [restore.py](restore.py); append the digest for the desired section.
 

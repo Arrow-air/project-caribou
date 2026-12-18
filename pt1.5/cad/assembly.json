@@ -72,14 +72,6 @@
       "kind": "records",
       "sha256": "c1380d34578b2648d44022ca9a7098c1898b46fa5b8716f196be0b2013088101",
       "bytes": 25700801
-    },
-    {
-      "id": "longshot",
-      "source": "solidcraft/longshot.json",
-      "label": "Longshot",
-      "kind": "records",
-      "sha256": "640e92867d07f97334a30c252ec946ed383e3d64fd2d58ae2e2a6ec2b139ba85",
-      "bytes": 46970323
     }
   ]
 }
