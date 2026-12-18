@@ -14,9 +14,8 @@ import tempfile
 CSV = Path(__file__).with_name("placements.csv")
 LAYERS = {"propulsion": "02 Propulsion", "power": "03 Power",
             "avionics": "04 Avionics", "sensors": "05 Sensors",
-            "harness": "08 Harness", "fasteners": "09 Fasteners",
-            "longshot": "10 Longshot"}
-DEFAULT = ("propulsion", "power", "avionics", "sensors", "longshot")
+            "harness": "08 Harness", "fasteners": "09 Fasteners"}
+DEFAULT = ("propulsion", "power", "avionics", "sensors")
 AIRFRAME_SHA = "81606ebb482f8c429a0f91a6a33cca0429c46189def4071bcdfa0206973bbed8"
 
 

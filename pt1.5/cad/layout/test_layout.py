@@ -12,7 +12,7 @@ class LayoutTest(unittest.TestCase):
             rows = list(csv.DictReader(source))
         self.assertEqual(Counter(row["section"] for row in rows), {
             "propulsion": 42, "power": 11, "avionics": 1, "sensors": 5,
-            "harness": 174, "fasteners": 1222, "longshot": 1,
+            "harness": 174, "fasteners": 1222,
         })
         self.assertEqual(len({(r["kind"], r["index"]) for r in rows}), len(rows))
 
@@ -22,8 +22,8 @@ class LayoutTest(unittest.TestCase):
             "component.create", "component.activate", "solid.box", "solid.cylinder",
         })
         names = [s["params"]["body_name"] for s in steps if "body_name" in s["params"]]
-        self.assertEqual(len(names), 36)
-        self.assertEqual(len(set(names)), 36)
+        self.assertEqual(len(names), 35)
+        self.assertEqual(len(set(names)), 35)
         self.assertTrue(all(n.startswith("REF ") for n in names))
         self.assertEqual(sum(n.startswith("REF battery ") for n in names), 5)
         self.assertEqual(sum(n.startswith("REF rotor ") for n in names), 6)
