@@ -1,6 +1,6 @@
 # Caribou PT1.5 — mechanical CAD beta
 
-[Download the complete aircraft · 22,678 bodies · 91 MB](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/75aab957b69cd4ed6b333f31ec34f9d86c1812713623c168615ce31038a7d559?download=Caribou-PT15-Full.sc) · [Lightweight layout](layout/) · [Open Shared CAD](https://app.arrowair.com/#/caribou/overview/cad)
+[Download the complete aircraft · 22,678 bodies · 91 MB](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/7ff1754f8b2b0ff3c3cb8053e908b7ba4cf0998a199d453a1357c1287bc69c1d?download=Caribou-PT15-Full.sc) · [Lightweight layout](layout/) · [Open Shared CAD](https://app.arrowair.com/#/caribou/overview/cad)
 
 The complete download is a fixed release. The ten editable sections below share its coordinates.
 For the latest changes, restore the relevant section at the Git revision you want.
@@ -31,12 +31,12 @@ They come from Julius's STEP export of the build site's state: `Caribou_PT1.5_fu
 - **Landing gear:** ST-LG-008 TPU pads removed; ST-LG-028 skid foam new (closed-cell pipe insulation ID 40 / OD 80, four pieces of 846.6 mm); ST-LG-009 legs 464.7 mm with square ends; ST-LG-011 seats and ST-LG-012 tees as the PH S14 and PH S1 vendor models; ST-LG-015 three wire ropes through the tees' leg cross holes (was six with turnbuckles, now along the bottom); ST-LG-017 six sleeves at the outer cross-hole mouths; ST-LG-014 turnbuckles and ST-LG-016 thimbles removed. The old top wire anchors went with them: ST-LG-007 lugs and ST-LG-013 clamp blocks.
 - **Frame:** ST-ADAPT-003 folding adapters as the PH S18 vendor model (three solids).
 - **Mounts:** ST-MOUNT-004 battery guide B: lead window, open at the bracket end.
-- **Power:** EL-PASSIVE-001 heatsink plate 0.187 in (4.75 mm) with countersunk holes and EL-PASSIVE-003 heatsink with the two M3 holes, in one of the six CBC systems (the export updated only that one; the other five keep the earlier parts). The sixth battery, hidden in Fusion before, is shown.
+- **Power:** EL-PASSIVE-001 heatsink plate 0.187 in (4.75 mm) with countersunk holes and EL-PASSIVE-003 heatsink with the two M3 holes, in all six CBC systems. The export updated only one of them; at Julius's request (18 Dec) the other five placements use that system's definition, so all six are the same. The sixth battery, hidden in Fusion before, is shown.
 - **Fasteners:** removed ST-FAST-016, -017, -020 and -026 (and the M4x12, M6x35, nyloc M6 and DIN 125 M6 parts of the old wire anchors); new ST-FAST-052 M4x16 (24), -053 M4x35 (12), -054 BHCS M8x15 (12), -058 disc spring M8 (12), -059 FHCS M4x14 (24); -001, -019, -021 and -024 moved; -029 nyloc M4 now 36. The new fasteners are drawn from outlines (head and shank, no thread) and the ropes as 3.2 mm rods.
 
 Propulsion, avionics, sensors and harness are unchanged (byte-identical documents and geometry). Longshot is not in that STEP and stays as before.
 
-Each section was imported with SolidCraft CLI 0.65.0, as the earlier sections were, and checked against the STEP with OpenCascade (every solid's position and volume) and with the SolidCraft 0.67.0 that Arrow runs. Two kinds of solids in Power can't be read closed as the export encodes them, so the earlier encoding of the same unchanged parts is used: nine package bodies on the CBC boards (102 placements; their shapes match within 0.005 mm) from the Fusion export of 15 Dec, and the battery from its 15 Dec re-expression (placed six times). Everything else is the export's own geometry.
+Each section was imported with SolidCraft CLI 0.65.0, as the earlier sections were, and checked against the STEP with OpenCascade (every solid's position and volume; in Power, apart from the five CBC heatsink sets updated on 18 Dec) and with the SolidCraft 0.67.0 that Arrow runs. Two kinds of solids in Power can't be read closed as the export encodes them, so the earlier encoding of the same unchanged parts is used: nine package bodies on the CBC boards (102 placements; their shapes match within 0.005 mm) from the Fusion export of 15 Dec, and the battery from its 15 Dec re-expression (placed six times). Everything else is the export's own geometry.
 
 ### Baseline review notes
 
@@ -56,7 +56,7 @@ python3 pt1.5/cad/restore.py sensors sensors.sc
 The seven native sections (propulsion, power, avionics, sensors, harness, fasteners, longshot)
 reference records in the complete release, not a second library of parts. Restore verifies the archive
 and the selected record. For offline restore, name the downloaded aircraft after its SHA-256
-(`75aab957b69cd4ed6b333f31ec34f9d86c1812713623c168615ce31038a7d559`) in the `--objects` directory.
+(`7ff1754f8b2b0ff3c3cb8053e908b7ba4cf0998a199d453a1357c1287bc69c1d`) in the `--objects` directory.
 
 For the three airframe sections: The [manifest](assembly.json) pins the byte count and SHA-256 of each STEP file. The script reads only the selected object from [Arrow Storage](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-public-v1/sha256/0f66c4162ffb75825a98ced725011976f0fee678287e9e15fbf3417a78bedb00) and verifies it before creating a new file. For offline use, save each object under its digest (no extension) in one directory and pass `--objects PATH`. The base URL is in [restore.py](restore.py); append the digest for the desired section.
 

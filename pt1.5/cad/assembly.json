@@ -38,8 +38,8 @@
       "source": "solidcraft/power.json",
       "label": "Power",
       "kind": "records",
-      "sha256": "9fb80777a14af1102a3b1d2e37c825eb84ddfc2b8518fdecfb0d2691eaab22dd",
-      "bytes": 146007280
+      "sha256": "d54061a6d3bd28093f6263c71566ea72e40e5f7e01c3a8c2c463b95088647744",
+      "bytes": 145874762
     },
     {
       "id": "avionics",

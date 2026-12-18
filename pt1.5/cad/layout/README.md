@@ -1,6 +1,6 @@
 # Caribou PT1.5 in SolidCraft
 
-[Download the complete aircraft](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/75aab957b69cd4ed6b333f31ec34f9d86c1812713623c168615ce31038a7d559?download=Caribou-PT15-Full.sc) (91 MB). Use **File > Open** in desktop SolidCraft. This is one self-contained assembly with ten internal sections. The full file does not use the schematic markers below. Use the model tree to hide or activate sections. Save changes to a separate file. This is a snapshot, not a live link to the repository or a single-section draft.
+[Download the complete aircraft](https://supabase.arrowair.com/storage/v1/object/public/sa-cad-pt15-assemblies-v1/sha256/7ff1754f8b2b0ff3c3cb8053e908b7ba4cf0998a199d453a1357c1287bc69c1d?download=Caribou-PT15-Full.sc) (91 MB). Use **File > Open** in desktop SolidCraft. This is one self-contained assembly with ten internal sections. The full file does not use the schematic markers below. Use the model tree to hide or activate sections. Save changes to a separate file. This is a snapshot, not a live link to the repository or a single-section draft.
 
 The complete model is large enough to exceed browser storage or model cache limits. Opening it can take a while because SolidCraft has to rebuild it. Use the [lightweight layout](#lightweight-layout-reference) for a quick look.
 
@@ -18,11 +18,11 @@ The complete model is large enough to exceed browser storage or model cache limi
 | 10 Longshot | 856 | 0 |
 | **Total** | **13,809** | **8,869** |
 
-The model is the 17 Dec 2026 baseline: Julius's STEP export of the build site's state (see [the CAD README](../README.md#source-the-17-dec-2026-baseline-the-last-import-from-fusion)), with the editable 126-body airframe and its shared part definitions. Propulsion, avionics, sensors, harness and Longshot are the same sections as in the 15–16 Dec release. All six batteries are shown. Parts supplied by others are included within this assembly, not as a separate library. This download does not grant new rights in third-party designs.
+The model is the 17 Dec 2026 baseline: Julius's STEP export of the build site's state (see [the CAD README](../README.md#source-the-17-dec-2026-baseline-the-last-import-from-fusion)), with the editable 126-body airframe and its shared part definitions, and all six CBC systems with the updated heatsink plate and heatsink (18 Dec). Propulsion, avionics, sensors, harness and Longshot are the same sections as in the 15–16 Dec release. All six batteries are shown. Parts supplied by others are included within this assembly, not as a separate library. This download does not grant new rights in third-party designs.
 
-Verified with SolidCraft 0.65.0 and 0.67.0. All 22,678 bodies reopened. Placed solid positions and volumes were checked against the STEP (OpenCascade), and the five unchanged sections split from this file byte for byte as before. The imported geometry does not restore Fusion history, constraints or material specifications. Existing import warnings and overlap flags remain. **For design review, not a manufacturing or flight release.**
+Verified with SolidCraft 0.65.0 and 0.67.0. All 22,678 bodies reopened. Placed solid positions and volumes were checked against the STEP (OpenCascade; in Power, apart from the five CBC heatsink sets updated on 18 Dec), and the five unchanged sections split from this file byte for byte as before. The imported geometry does not restore Fusion history, constraints or material specifications. Existing import warnings and overlap flags remain. **For design review, not a manufacturing or flight release.**
 
-SHA-256 of the complete file: `75aab957b69cd4ed6b333f31ec34f9d86c1812713623c168615ce31038a7d559`. The 15–16 Dec release (`d6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819`, 22,742 bodies) stays available for older revisions.
+SHA-256 of the complete file: `7ff1754f8b2b0ff3c3cb8053e908b7ba4cf0998a199d453a1357c1287bc69c1d`. The 15–16 Dec release (`d6b85169ed3b3230012ad8705862fff5f37db8cb23ec5bb912ff138e3a4e5819`, 22,742 bodies) stays available for older revisions.
 
 ## Lightweight layout reference
 
